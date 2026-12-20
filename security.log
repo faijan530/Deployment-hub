@@ -1,0 +1,42 @@
+2026-12-20 00:14:36,013 - INFO - AFC is enabled with max remote calls: 10.
+2026-12-20 00:14:36,964 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-20 00:14:37,224 - INFO - Chatbot request completed successfully
+2026-12-20 00:14:37,234 - WARNING - Invalid input rejected
+2026-12-20 00:14:37,235 - WARNING - Possible prompt injection detected
+2026-12-20 00:14:37,697 - INFO - AFC is enabled with max remote calls: 10.
+2026-12-20 00:14:40,961 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-20 00:14:40,974 - INFO - Chatbot request completed successfully
+2026-12-20 00:31:42,721 - INFO - AFC is enabled with max remote calls: 10.
+2026-12-20 00:31:43,774 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-20 00:31:43,783 - INFO - Chatbot request completed successfully
+2026-12-20 00:31:43,786 - WARNING - Invalid input rejected
+2026-12-20 00:31:43,786 - WARNING - Possible prompt injection detected
+2026-12-20 00:31:44,269 - INFO - AFC is enabled with max remote calls: 10.
+2026-12-20 00:31:46,267 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-20 00:31:46,270 - INFO - Chatbot request completed successfully
+2026-12-20 00:41:04,323 - INFO - HTTP Request: HEAD https://huggingface.co/api/telemetry/https%3A/api.gradio.app/gradio-initiated-analytics "HTTP/1.1 200 OK"
+2026-12-20 00:41:05,524 - INFO - HTTP Request: GET https://api.gradio.app/pkg-version "HTTP/1.1 200 OK"
+2026-12-20 00:41:06,613 - INFO - HTTP Request: GET http://localhost:7860/gradio_api/startup-events "HTTP/1.1 200 OK"
+2026-12-20 00:41:08,713 - INFO - HTTP Request: HEAD http://localhost:7860/ "HTTP/1.1 200 OK"
+2026-12-20 00:41:08,992 - INFO - HTTP Request: HEAD https://huggingface.co/api/telemetry/https%3A/api.gradio.app/gradio-launched-telemetry "HTTP/1.1 200 OK"
+2026-12-20 00:42:33,417 - INFO - AFC is enabled with max remote calls: 10.
+2026-12-20 00:42:34,519 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-20 00:42:34,549 - INFO - Chatbot request completed successfully
+2026-12-20 00:42:34,726 - WARNING - Failed to multipart ingest runs: langsmith.utils.LangSmithError: Failed to POST https://api.smith.langchain.com/runs/multipart in LangSmith API. HTTPError('403 Client Error: Forbidden for url: https://api.smith.langchain.com/runs/multipart', '{"error":"Forbidden"}\n')
+2026-12-20 00:42:35,485 - WARNING - Failed to send compressed multipart ingest: langsmith.utils.LangSmithError: Failed to POST https://api.smith.langchain.com/runs/multipart in LangSmith API. HTTPError('403 Client Error: Forbidden for url: https://api.smith.langchain.com/runs/multipart', '{"error":"Forbidden"}\n')
+2026-12-20 00:48:40,659 - INFO - AFC is enabled with max remote calls: 10.
+2026-12-20 00:48:42,426 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-20 00:48:42,738 - INFO - Chatbot request completed successfully
+2026-12-20 00:48:42,870 - WARNING - Failed to multipart ingest runs: langsmith.utils.LangSmithError: Failed to POST https://api.smith.langchain.com/runs/multipart in LangSmith API. HTTPError('403 Client Error: Forbidden for url: https://api.smith.langchain.com/runs/multipart', '{"error":"Forbidden"}\n')
+2026-12-20 00:48:44,128 - WARNING - Failed to send compressed multipart ingest: langsmith.utils.LangSmithError: Failed to POST https://api.smith.langchain.com/runs/multipart in LangSmith API. HTTPError('403 Client Error: Forbidden for url: https://api.smith.langchain.com/runs/multipart', '{"error":"Forbidden"}\n')
+2026-12-20 00:50:07,765 - WARNING - Possible prompt injection detected
+2026-12-20 00:55:29,484 - INFO - AFC is enabled with max remote calls: 10.
+2026-12-20 00:55:30,573 - WARNING - Failed to multipart ingest runs: langsmith.utils.LangSmithError: Failed to POST https://api.smith.langchain.com/runs/multipart in LangSmith API. HTTPError('403 Client Error: Forbidden for url: https://api.smith.langchain.com/runs/multipart', '{"error":"Forbidden"}\n')
+2026-12-20 00:55:31,295 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-20 00:55:31,504 - INFO - Chatbot request completed successfully
+2026-12-20 00:55:32,444 - WARNING - Failed to send compressed multipart ingest: langsmith.utils.LangSmithError: Failed to POST https://api.smith.langchain.com/runs/multipart in LangSmith API. HTTPError('403 Client Error: Forbidden for url: https://api.smith.langchain.com/runs/multipart', '{"error":"Forbidden"}\n')
+2026-12-20 15:09:26,556 - INFO - AFC is enabled with max remote calls: 10.
+2026-12-20 15:09:27,641 - WARNING - Failed to multipart ingest runs: langsmith.utils.LangSmithError: Failed to POST https://api.smith.langchain.com/runs/multipart in LangSmith API. HTTPError('403 Client Error: Forbidden for url: https://api.smith.langchain.com/runs/multipart', '{"error":"Forbidden"}\n')
+2026-12-20 15:09:27,993 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-20 15:09:28,304 - INFO - Chatbot request completed successfully
+2026-12-20 15:09:29,134 - WARNING - Failed to send compressed multipart ingest: langsmith.utils.LangSmithError: Failed to POST https://api.smith.langchain.com/runs/multipart in LangSmith API. HTTPError('403 Client Error: Forbidden for url: https://api.smith.langchain.com/runs/multipart', '{"error":"Forbidden"}\n')
