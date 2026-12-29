@@ -3,11 +3,30 @@ import gradio as gr
 from app.chatbot import generate_response
 
 
-def chat(message, history):
+def respond(message, history):
+    text = (message or "").strip()
+    history = list(history or [])
 
-    response = generate_response(message)
+    if not text:
+        yield "", history, gr.update(visible=False), gr.update(interactive=True)
+        return
 
-    return response
+    # Show user message and spinner immediately
+    history.append({"role": "user", "content": text})
+    yield "", history, gr.update(visible=True), gr.update(interactive=False)
+
+    # Generate AI response
+    try:
+        reply = generate_response(text)
+    except Exception as error:
+        reply = f"Error: {error}"
+
+    history.append({"role": "assistant", "content": reply})
+    yield "", history, gr.update(visible=False), gr.update(interactive=True)
+
+
+def clear_chat():
+    return "", [], gr.update(visible=False), gr.update(interactive=True)
 
 
 GRADIO_CSS = """
@@ -35,6 +54,11 @@ body, .gradio-container {
     --button-primary-background-fill: #EC4899;
     --button-primary-background-fill-hover: #FF83BC;
     --button-primary-text-color: #24131D;
+    --code-background-fill: #120E18;
+    --block-background-fill: #231C2B;
+    --neutral-100: #2B2335;
+    --neutral-200: #382D44;
+    --neutral-300: #49394F;
 }
 .gradio-container .block.flex,
 .gradio-container .block.padded {
@@ -48,6 +72,14 @@ body, .gradio-container {
     color: #C0B4C8;
 }
 .gradio-container .prose {
+    color: #F5EDF7;
+}
+.gradio-container .user {
+    border-color: #EC4899;
+    background-color: #2B2335;
+    color: #F5EDF7;
+}
+.gradio-container .user .prose {
     color: #F5EDF7;
 }
 .faizai-header {
@@ -96,6 +128,129 @@ body, .gradio-container {
     border-color: #EC4899;
     outline: 2px solid #EC4899;
 }
+/* Fix visibility of Gradio "processing | X.Xs" status overlay */
+.gradio-container .wrap,
+.gradio-container .wrap.default,
+.gradio-container .wrap.full,
+.gradio-container .wrap.minimal,
+.gradio-container .translucent,
+.gradio-container .eta-bar,
+.gradio-container .progress-level,
+.gradio-container .meta-text,
+.gradio-container .meta-text-center,
+.gradio-container .progress-text {
+    background-color: #231C2B !important;
+    background: #231C2B !important;
+    color: #F5EDF7 !important;
+    border-color: #49394F !important;
+}
+.gradio-container .eta-bar,
+.gradio-container .progress-bar {
+    background-color: rgba(236, 72, 153, 0.25) !important;
+}
+.gradio-container .wrap span,
+.gradio-container .meta-text span,
+.gradio-container .progress-text span {
+    color: #F5EDF7 !important;
+}
+/* Fix visibility of Gradio 6 code blocks (.md pre) and inline code */
+.gradio-container .md div[class*="code_wrap"],
+.gradio-container div[class*="code_wrap"],
+.gradio-container .md pre,
+.gradio-container pre,
+.gradio-container .prose pre {
+    background: #120E18 !important;
+    background-color: #120E18 !important;
+    border: 1px solid #49394F !important;
+    border-radius: 10px !important;
+    color: #F5EDF7 !important;
+}
+.gradio-container .md pre code,
+.gradio-container pre code,
+.gradio-container .prose pre code {
+    background: transparent !important;
+    color: #F5EDF7 !important;
+}
+.gradio-container .md :not(pre) > code,
+.gradio-container :not(pre) > code,
+.gradio-container .prose :not(pre) > code {
+    background: #2B2335 !important;
+    color: #F9A8D4 !important;
+    border: 1px solid #49394F !important;
+    border-radius: 5px !important;
+    padding: 0.1rem 0.35rem !important;
+}
+/* Dark-mode syntax highlighting tokens inside code blocks */
+.gradio-container .md .token.comment,
+.gradio-container .md .token.prolog,
+.gradio-container .md .token.cdata { color: #8B7FA0 !important; }
+.gradio-container .md .token.doctype,
+.gradio-container .md .token.punctuation,
+.gradio-container .md .token.entity { color: #D8CCE0 !important; }
+.gradio-container .md .token.attr-name,
+.gradio-container .md .token.class-name,
+.gradio-container .md .token.boolean,
+.gradio-container .md .token.constant,
+.gradio-container .md .token.number,
+.gradio-container .md .token.atrule { color: #F59E0B !important; }
+.gradio-container .md .token.keyword { color: #C084FC !important; }
+.gradio-container .md .token.property,
+.gradio-container .md .token.tag,
+.gradio-container .md .token.symbol,
+.gradio-container .md .token.deleted,
+.gradio-container .md .token.important { color: #FB7185 !important; }
+.gradio-container .md .token.selector,
+.gradio-container .md .token.string,
+.gradio-container .md .token.char,
+.gradio-container .md .token.builtin,
+.gradio-container .md .token.inserted,
+.gradio-container .md .token.regex,
+.gradio-container .md .token.attr-value,
+.gradio-container .md .token.attr-value > .token.punctuation { color: #86EFAC !important; }
+.gradio-container .md .token.variable,
+.gradio-container .md .token.operator,
+.gradio-container .md .token.function { color: #7DD3FC !important; }
+.gradio-container .md .token.url { color: #67E8F9 !important; }
+
+/* Copy button inside code blocks */
+.gradio-container div[class*="code_wrap"] > button,
+.gradio-container .code_wrap button,
+.gradio-container .copy_code_button {
+    color: #C0B4C8 !important;
+    background: #231C2B !important;
+    border-bottom-left-radius: 6px !important;
+}
+.gradio-container div[class*="code_wrap"] > button:hover,
+.gradio-container .code_wrap button:hover,
+.gradio-container .copy_code_button:hover {
+    color: #EC4899 !important;
+}
+/* Animated spinner while FaizAI generates a response */
+.faizai-loading {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 1rem;
+    margin: 0.4rem 0;
+    background: #231C2B;
+    border: 1px solid #49394F;
+    border-radius: 10px;
+    color: #F5EDF7;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+.faizai-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid rgba(236, 72, 153, 0.28);
+    border-top-color: #EC4899;
+    border-radius: 50%;
+    animation: faizai-spin 0.75s linear infinite;
+    flex-shrink: 0;
+}
+@keyframes faizai-spin {
+    to { transform: rotate(360deg); }
+}
 .faizai-footer {
     padding: 1.2rem 0;
     border-top: 1px solid #49394F;
@@ -130,9 +285,41 @@ with gr.Blocks(title="FaizAI | Intelligent AI Workspace") as demo:
         </header>
         """
     )
-    gr.ChatInterface(
-        fn=chat,
-        textbox=gr.Textbox(placeholder="Ask FaizAI anything..."),
+    chatbot = gr.Chatbot(
+        height=440,
+        show_label=False,
+    )
+    loading_indicator = gr.HTML(
+        '<div class="faizai-loading"><span class="faizai-spinner"></span><span>FaizAI is thinking…</span></div>',
+        visible=False,
+    )
+    with gr.Row():
+        msg = gr.Textbox(
+            placeholder="Ask FaizAI anything and press Enter or click Send...",
+            show_label=False,
+            lines=1,
+            scale=6,
+            container=False,
+        )
+        send_btn = gr.Button("Send ➤", variant="primary", scale=1, min_width=110)
+        clear_btn = gr.Button("Clear", variant="secondary", scale=0, min_width=85)
+
+    msg.submit(
+        fn=respond,
+        inputs=[msg, chatbot],
+        outputs=[msg, chatbot, loading_indicator, send_btn],
+        show_progress="hidden",
+    )
+    send_btn.click(
+        fn=respond,
+        inputs=[msg, chatbot],
+        outputs=[msg, chatbot, loading_indicator, send_btn],
+        show_progress="hidden",
+    )
+    clear_btn.click(
+        fn=clear_chat,
+        inputs=None,
+        outputs=[msg, chatbot, loading_indicator, send_btn],
     )
     gr.HTML(
         '<footer class="faizai-footer">Developed by Faijan Raza · Powered by Google Gemini</footer>'

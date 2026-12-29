@@ -1,9 +1,15 @@
 """Streamlit interface for FaizAI."""
 
+from pathlib import Path
+import sys
 from typing import get_args
 from uuid import uuid4
 
 import streamlit as st
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from app.chatbot import generate_response
 from app.feedback_logger import save_feedback

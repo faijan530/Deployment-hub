@@ -51,6 +51,14 @@ body, .gradio-container {
 .gradio-container .prose {
     color: #F5EDF7;
 }
+.gradio-container .user {
+    border-color: #EC4899;
+    background-color: #2B2335;
+    color: #F5EDF7;
+}
+.gradio-container .user .prose {
+    color: #F5EDF7;
+}
 .faizai-header {
     display: flex;
     align-items: center;
