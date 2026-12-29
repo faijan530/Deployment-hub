@@ -27,7 +27,10 @@ body, .gradio-container {
     --body-text-color-subdued: #C0B4C8;
     --border-color-primary: #49394F;
     --input-background-fill: #2B2335;
+    --input-background-fill-focus: #2B2335;
     --input-border-color: #49394F;
+    --input-border-color-focus: #EC4899;
+    --input-shadow-focus: 0 0 0 3px rgba(236, 72, 153, 0.2), rgba(0, 0, 0, 0.05) 0px 2px 4px 0px inset;
     --input-placeholder-color: #A99CB4;
     --button-primary-background-fill: #EC4899;
     --button-primary-background-fill-hover: #FF83BC;
