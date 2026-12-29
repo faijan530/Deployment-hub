@@ -1,4 +1,6 @@
 
+import os
+
 import gradio as gr
 from app.chatbot import generate_response
 
@@ -327,7 +329,7 @@ with gr.Blocks(title="FaizAI | Intelligent AI Workspace") as demo:
 if __name__ == "__main__":
     demo.launch(
         server_name="0.0.0.0",
-        server_port=7860,
+        server_port=int(os.environ.get("PORT", 7860)),
         footer_links=[],
         css=GRADIO_CSS,
     )
